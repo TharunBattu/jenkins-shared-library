@@ -1,5 +1,5 @@
 class Example {
-static Example geInstance(){
+static Example getInstance(){
   return new Example();
 }
   def sayHello(){
