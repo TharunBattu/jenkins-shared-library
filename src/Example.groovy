@@ -1,8 +1,9 @@
 class Example {
-static Example getInstance(){
-  return new Example();
+  def steps;
+Example(steps){
+  this.steps = steps;
 }
   def sayHello(){
-    println "Hii from Sample class"
+    steps.echo "Hii from Sample class"
   }
 }
