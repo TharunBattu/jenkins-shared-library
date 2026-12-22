@@ -1,4 +1,5 @@
-@Library("my-library") _
+@Library("jenkins-shared-library") _
+import Example
 pipeline {
     agent any
     stages {
@@ -23,6 +24,27 @@ pipeline {
                 
                 }
                 
+            }
+        }
+        
+        stage('class') {
+            steps {
+                script{
+                    def obj = new Example(this)
+                obj.sayHello()
+                }
+                
+            }
+        }
+        
+        stage('templates'){
+            steps{
+                script {
+                    def template = libraryResource("script.sh")
+                    writeFile(file: 'script.sh', text: template)
+                    sh 'chmod +x script.sh'
+                    sh './script.sh'
+                }
             }
         }
     }
